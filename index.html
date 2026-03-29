@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Web</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 30px;
+      background-color: white;
+      color: black;
+      transition: 0.3s;
+    }
+
+    .dark-mode {
+      background-color: #222;
+      color: white;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>เว็บไซต์ตัวอย่าง Interactive</h1>
+
+  <!-- 🔹 ฟังก์ชันที่ 1: เปลี่ยนธีม -->
+  <button onclick="toggleTheme()">🌙 เปลี่ยนโหมดสี (Dark / Light)</button>
+
+  <hr>
+
+  <!-- 🔹 ฟังก์ชันที่ 2: คำนวณ -->
+  <h2>คำนวณผลรวม</h2>
+
+  <input type="number" id="num1" placeholder="กรอกตัวเลขที่ 1">
+  <input type="number" id="num2" placeholder="กรอกตัวเลขที่ 2">
+  <br>
+
+  <button onclick="calculate()">คำนวณผลรวม</button>
+
+  <div id="result"></div>
+
+  <script>
+    // 🔹 ฟังก์ชันเปลี่ยนธีม
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    // 🔹 ฟังก์ชันคำนวณ
+    function calculate() {
+      let num1 = document.getElementById("num1").value;
+      let num2 = document.getElementById("num2").value;
+
+      // ✅ Validation (โบนัส)
+      if (num1 === "" || num2 === "") {
+        alert("กรุณากรอกตัวเลขให้ครบ!");
+        return;
+      }
+
+      let sum = Number(num1) + Number(num2);
+
+      document.getElementById("result").innerText = "ผลรวม = " + sum;
+    }
+  </script>
+
+</body>
+</html>
